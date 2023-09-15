@@ -11,8 +11,12 @@ if TYPE_CHECKING:
 
 
 class TitlePlugin(AbstractParsingPlugin):
-    def apply(
+    def transform(
         self,
-        _: list[AbstractSemanticElement],
-    ) -> list[AbstractSemanticElement] | None:
-        return None
+        elements: list[AbstractSemanticElement],
+    ) -> list[AbstractSemanticElement]:
+        """
+        TitlePlugin replaces matching elements with
+        TitleElement class instances.
+        """
+        return elements
