@@ -2,15 +2,18 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from sec_parser.parsing_plugins.abstract_parsing_plugin import AbstractParsingPlugin
+from sec_parser.parsing_plugins.abstract_parsing_plugin import (
+    AbstractElementwiseParsingPlugin,
+    ElementwiseParsingContext,
+)
 
 if TYPE_CHECKING:
-    from sec_parser.semantic_elements.base_semantic_element import (
-        BaseSemanticElement,
+    from sec_parser.semantic_elements.abstract_semantic_element import (
+        AbstractSemanticElement,
     )
 
 
-class TitlePlugin(AbstractParsingPlugin):
+class TitlePlugin(AbstractElementwiseParsingPlugin):
     """
     TitlePlugin class for transforming elements into TitleElement instances.
 
@@ -18,8 +21,9 @@ class TitlePlugin(AbstractParsingPlugin):
     suitable candidates with TitleElement instances.
     """
 
-    def transform(
+    def transform_element(
         self,
-        elements: list[BaseSemanticElement],
-    ) -> list[BaseSemanticElement]:
-        return elements
+        element: AbstractSemanticElement,
+        _: ElementwiseParsingContext,
+    ) -> AbstractSemanticElement:
+        return element
