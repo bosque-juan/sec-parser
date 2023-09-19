@@ -9,7 +9,6 @@ from sec_parser.parsing_plugins.abstract_parsing_plugin import (
 from sec_parser.semantic_elements.semantic_elements import (
     EmptyElement,
     TextElement,
-    UndeterminedElement,
 )
 
 if TYPE_CHECKING:
@@ -26,6 +25,25 @@ class TextPlugin(AbstractElementwiseParsingPlugin):
     primarily by replacing suitable candidates with TextElement instances.
     """
 
+    def __init__(
+        self,
+        *,
+        process_only: set[type[AbstractSemanticElement]] | None = None,
+        except_dont_process: set[type[AbstractSemanticElement]] | None = None,
+    ) -> None:
+        super().__init__(
+            process_only=process_only,
+            except_dont_process=except_dont_process,
+        )
+        self._marker_symbols: list[str] = []
+
+    def _found_marker(self, symbol: str) -> None:
+        if symbol not in self._marker_symbols:
+            # Ordered set:
+            self._marker_symbols = list(
+                dict.fromkeys([*self._marker_symbols, symbol]).keys(),
+            )
+
     def _transform_element(
         self,
         element: AbstractSemanticElement,
@@ -35,9 +53,6 @@ class TextPlugin(AbstractElementwiseParsingPlugin):
         Transform a single semantic element
         into a TextElement if applicable.
         """
-        if not isinstance(element, UndeterminedElement):
-            return element
-
         if element.html_tag.get_text() == "":
             return EmptyElement.convert_from(element)
         return TextElement.convert_from(element)
