@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from sec_parser.parsing_plugins.abstract_parsing_plugin import (
+from sec_parser.parsing_plugins.abstract_elementwise_plugin import (
     AbstractElementwiseParsingPlugin,
     ElementwiseParsingContext,
 )
@@ -35,13 +35,13 @@ class TextPlugin(AbstractElementwiseParsingPlugin):
             process_only=process_only,
             except_dont_process=except_dont_process,
         )
-        self._marker_symbols: list[str] = []
+        self._unique_markers_by_order: list[str] = []
 
     def _found_marker(self, symbol: str) -> None:
-        if symbol not in self._marker_symbols:
+        if symbol not in self._unique_markers_by_order:
             # Ordered set:
-            self._marker_symbols = list(
-                dict.fromkeys([*self._marker_symbols, symbol]).keys(),
+            self._unique_markers_by_order = list(
+                dict.fromkeys([*self._unique_markers_by_order, symbol]).keys(),
             )
 
     def _transform_element(
